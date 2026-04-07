@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Luis Manuel Veras Del Monte × AIMTECH — Secretaria Virtual con IA</title>
+<style>
+  :root {
+    --verde: #0f6e56;
+    --verde-claro: #1D9E75;
+    --verde-dark: #0a3d2e;
+    --verde-ultra: #04342C;
+    --crema: #f8f6f2;
+    --gris: #6b7280;
+    --gris-claro: #f3f4f6;
+    --texto: #111827;
+    --borde: #e5e7eb;
+    --radio: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #fff;
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borde);
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-weight: 700; font-size: 16px; color: var(--verde-dark); letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--verde-claro); }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 13px; color: var(--gris); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde-dark); color: #fff !important;
+    padding: 7px 18px; border-radius: 30px; font-size: 13px; font-weight: 500;
+  }
+  @media(max-width:640px){ .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-ultra) 0%, var(--verde-dark) 50%, var(--verde) 100%);
+    color: #fff;
+    padding: clamp(3rem,8vw,6rem) clamp(1.5rem,6vw,4rem) clamp(2.5rem,6vw,5rem);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .doctor-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 40px; padding: 8px 18px 8px 8px;
+    margin-bottom: 2rem;
+  }
+  .doctor-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+  }
+  .doctor-chip-text { font-size: 13px; opacity: .9; }
+  .doctor-chip-badge {
+    margin-left: 4px;
+    background: rgba(255,255,255,0.15); border-radius: 8px;
+    font-size: 10px; padding: 2px 8px; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; opacity: .85; }
+  .hero p {
+    font-size: clamp(15px, 2vw, 18px);
+    opacity: .8; max-width: 600px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero p strong { color: #fff; opacity: 1; font-weight: 600; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-btns a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 40px;
+    font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s;
+  }
+  .hero-btns a:hover { transform: translateY(-2px); }
+  .btn-primary { background: #fff; color: var(--verde-dark); }
+  .btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+  .hero-stats {
+    display: flex; gap: 2rem; justify-content: center;
+    margin-top: 3rem; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 800; line-height: 1; }
+  .hero-stat .lbl { font-size: 11px; opacity: .65; text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+
+  /* ── SECTIONS WRAPPER ── */
+  .section { padding: clamp(3rem,6vw,5rem) clamp(1.5rem,6vw,4rem); }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: #e6f7f1; color: var(--verde-dark);
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+    border-radius: 20px; padding: 4px 14px; margin-bottom: 1rem;
+  }
+  .section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -.02em;
+  }
+  .section h2 em { font-style: italic; color: var(--verde); }
+  .section > .section-inner > p { color: var(--gris); font-size: 16px; max-width: 560px; }
+
+  /* ── DEMO ── */
+  #demo { background: var(--gris-claro); }
+  .demo-tabs {
+    display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .demo-tab {
+    padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 500;
+    border: 1.5px solid var(--borde); background: #fff; cursor: pointer;
+    transition: all .2s; color: var(--gris);
+  }
+  .demo-tab.active { background: var(--verde-dark); color: #fff; border-color: var(--verde-dark); }
+  .demo-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media(max-width:640px){ .demo-panels { grid-template-columns: 1fr; } }
+
+  .chat-window {
+    background: #fff; border-radius: var(--radio);
+    border: 1px solid var(--borde); overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06);
+  }
+  .chat-header {
+    background: var(--verde-dark); color: #fff;
+    padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .chat-header-avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name { font-size: 13px; font-weight: 600; }
+  .chat-header-status { font-size: 11px; opacity: .7; }
+  .chat-online { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+  .chat-body { padding: 1rem; display: flex; flex-direction: column; gap: 10px; min-height: 320px; }
+  .msg { max-width: 80%; padding: 9px 13px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+  .msg.bot { background: var(--gris-claro); color: var(--texto); border-radius: 4px 12px 12px 12px; }
+  .msg.user { background: var(--verde-dark); color: #fff; align-self: flex-end; border-radius: 12px 4px 12px 12px; }
+  .msg.bot strong { color: var(--verde-dark); }
+  .chat-btn-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 1rem 1rem; }
+  .chat-btn {
+    padding: 6px 12px; border-radius: 20px;
+    border: 1px solid var(--verde-claro); color: var(--verde-dark);
+    font-size: 12px; cursor: pointer; background: #e6f7f1;
+    transition: all .2s;
+  }
+  .chat-btn:hover { background: var(--verde-dark); color: #fff; border-color: var(--verde-dark); }
+
+  .notif-panel {
+    background: var(--verde-dark); border-radius: var(--radio);
+    padding: 1.5rem; color: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,.1);
+  }
+  .notif-panel h4 { font-size: 13px; opacity: .7; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .07em; }
+  .notif-item {
+    background: rgba(255,255,255,.08); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px;
+    border-left: 3px solid var(--verde-claro);
+  }
+  .notif-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .notif-name { font-size: 13px; font-weight: 600; }
+  .notif-time { font-size: 11px; opacity: .5; }
+  .notif-detail { font-size: 12px; opacity: .75; }
+  .notif-tag {
+    display: inline-block; margin-top: 6px;
+    background: rgba(29,158,117,.3); border-radius: 6px;
+    font-size: 10px; padding: 2px 8px; color: #9eead2;
+  }
+
+  /* ── ROI ── */
+  #roi { background: #fff; }
+  .roi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+  @media(max-width:640px){ .roi-grid { grid-template-columns: 1fr; } }
+  .roi-card {
+    background: var(--gris-claro); border-radius: var(--radio);
+    padding: 1.5rem; border: 1px solid var(--borde);
+  }
+  .roi-card.accent { background: var(--verde-dark); border-color: var(--verde-dark); color: #fff; }
+  .roi-big { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: .5rem; }
+  .roi-card.accent .roi-big { color: #9eead2; }
+  .roi-card h4 { font-size: 14px; font-weight: 600; margin-bottom: .5rem; }
+  .roi-card.accent h4 { color: #fff; }
+  .roi-card p { font-size: 13px; color: var(--gris); line-height: 1.6; }
+  .roi-card.accent p { color: rgba(255,255,255,.7); }
+  .roi-calc {
+    margin-top: 2rem;
+    background: var(--gris-claro); border-radius: var(--radio);
+    padding: 1.5rem; border: 1px solid var(--borde);
+  }
+  .roi-calc h4 { font-size: 15px; font-weight: 700; margin-bottom: 1rem; }
+  .roi-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid var(--borde);
+    font-size: 14px;
+  }
+  .roi-row:last-child { border: none; }
+  .roi-row .key { color: var(--gris); }
+  .roi-row .val { font-weight: 600; }
+  .roi-row.highlight .val { color: var(--verde); font-size: 16px; }
+  .roi-note { font-size: 12px; color: var(--gris); margin-top: 8px; }
+
+  /* ── PLANES ── */
+  #plan { background: var(--gris-claro); }
+  .planes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+  @media(max-width:700px){ .planes-grid { grid-template-columns: 1fr; } }
+  .plan-card {
+    background: #fff; border-radius: var(--radio);
+    border: 1.5px solid var(--borde); padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform .2s;
+  }
+  .plan-card:hover { transform: translateY(-4px); }
+  .plan-card.popular {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(29,158,117,.15);
+  }
+  .popular-badge {
+    background: var(--verde-claro); color: #fff;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; border-radius: 6px; padding: 3px 10px;
+    display: inline-block; margin-bottom: .5rem;
+  }
+  .plan-icon { font-size: 24px; }
+  .plan-name { font-size: 18px; font-weight: 800; }
+  .plan-price { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--verde-dark); }
+  .plan-price span { font-size: 13px; font-weight: 400; color: var(--gris); }
+  .plan-desc { font-size: 13px; color: var(--gris); line-height: 1.5; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .plan-features li { font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+  .plan-features li .ico { flex-shrink: 0; margin-top: 1px; }
+  .plan-features li.yes .ico { color: var(--verde); }
+  .plan-features li.no { opacity: .4; }
+  .plan-features li.star { font-weight: 600; }
+  .plan-btn {
+    display: block; text-align: center;
+    padding: 11px; border-radius: 30px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: all .2s; cursor: pointer; border: none;
+  }
+  .plan-btn-outline { background: transparent; border: 1.5px solid var(--borde); color: var(--texto); }
+  .plan-btn-solid { background: var(--verde-dark); color: #fff; }
+  .plan-btn:hover { opacity: .85; transform: scale(.98); }
+  .planes-note { text-align: center; color: var(--gris); font-size: 13px; margin-top: 1.5rem; }
+
+  /* ── INCLUYE ── */
+  #incluye { background: #fff; }
+  .incluye-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+  @media(max-width:700px){ .incluye-grid { grid-template-columns: 1fr; } }
+  .incluye-card {
+    background: var(--gris-claro); border-radius: var(--radio);
+    padding: 1.25rem; border: 1px solid var(--borde);
+  }
+  .incluye-icon { font-size: 26px; margin-bottom: .75rem; }
+  .incluye-card h4 { font-size: 14px; font-weight: 700; margin-bottom: .4rem; }
+  .incluye-card p { font-size: 13px; color: var(--gris); line-height: 1.5; }
+
+  /* ── GARANTIA ── */
+  .garantia {
+    background: var(--verde-dark); color: #fff;
+    border-radius: var(--radio); padding: 2rem; margin-top: 2rem; text-align: center;
+  }
+  .garantia-icon { font-size: 36px; margin-bottom: .75rem; }
+  .garantia h3 { font-size: 20px; font-weight: 800; margin-bottom: .75rem; }
+  .garantia p { font-size: 14px; opacity: .8; max-width: 540px; margin: 0 auto; line-height: 1.7; }
+  .garantia strong { color: #9eead2; }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, var(--verde-ultra) 0%, var(--verde-dark) 100%);
+    color: #fff; text-align: center;
+    padding: clamp(3rem,6vw,5rem) clamp(1.5rem,6vw,4rem);
+  }
+  #cta h2 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; margin-bottom: 1rem; }
+  #cta h2 em { font-style: italic; opacity: .8; }
+  #cta p { opacity: .75; font-size: 16px; max-width: 500px; margin: 0 auto 2rem; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta-buttons a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 40px;
+    font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s;
+  }
+  .cta-buttons a:hover { transform: translateY(-2px); }
+  .cta-wa { background: #25D366; color: #fff; }
+  .cta-mail { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3); color: #fff; }
+  .cta-price {
+    margin-top: 2rem; font-size: 14px; opacity: .6;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem;
+  }
+  .cta-price span::before { content: '· '; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0a; color: rgba(255,255,255,.4);
+    padding: 1.5rem clamp(1.5rem,6vw,4rem);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; flex-wrap: wrap; gap: .5rem;
+  }
+  footer strong { color: rgba(255,255,255,.8); }
+
+  /* ── DEMO TABS JS ── */
+  .demo-plan-content { display: none; }
+  .demo-plan-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media(max-width:640px){ .demo-plan-content.active { grid-template-columns: 1fr; } }
+
+  /* scroll smooth */
+  html { scroll-behavior: smooth; }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.4; transform:scale(.75); }
+  }
+  @keyframes ring {
+    0%,100% { box-shadow:0 0 0 0 rgba(29,158,117,.5); }
+    70% { box-shadow:0 0 0 16px rgba(29,158,117,0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(4px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AIM<span>TECH</span></div>
+  <div class="nav-links">
+    <a href="#demo">Demo</a>
+    <a href="#roi">Retorno</a>
+    <a href="#plan">Inversión</a>
+    <a href="#incluye">Incluye</a>
+    <a href="#cta" class="nav-cta">Contacto ✦</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="doctor-chip">
+    <div class="doctor-avatar">LV</div>
+    <div class="doctor-chip-text">Dr. Luis Veras Del Monte · Propuesta exclusiva</div>
+    <span class="doctor-chip-badge">Exclusivo</span>
+  </div>
+  <h1>Su consultorio,<br><em>atendiendo las 24 horas.</em></h1>
+  <p>
+    Ningún paciente sin respuesta. Nunca más.<br>
+    Una secretaria virtual con inteligencia artificial que responde al instante — procedimientos, precios, recuperación, citas — y le <strong>notifica automáticamente</strong> cuando hay algo que necesita su atención. <strong>Un solo pago. Sin mensualidades del sistema.</strong>
+  </p>
+  <div class="hero-btns">
+    <a href="#demo" class="btn-primary">💬 Ver demo en chat</a>
+    <a href="#demo" class="btn-outline">📞 Ver demo en llamada</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Disponible</div></div>
+    <div class="hero-stat"><div class="num">&lt;3s</div><div class="lbl">Respuesta</div></div>
+    <div class="hero-stat"><div class="num">15d</div><div class="lbl">Entrega</div></div>
+    <div class="hero-stat"><div class="num">$0</div><div class="lbl">Perdidos/noche</div></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="section" id="demo">
+  <div class="section-inner">
+    <span class="section-tag">Demo interactivo</span>
+    <h2>Así habla la IA con <em>sus pacientes</em></h2>
+    <p>Responde en segundos, en cualquier horario, con el tono y la información exacta del consultorio del Dr. Veras.</p>
+
+    <div class="demo-tabs" style="margin-top:1.5rem;">
+      <button class="demo-tab active" onclick="switchPlan('basico',this)">⚡ Básico</button>
+      <button class="demo-tab" onclick="switchPlan('intermedio',this)">🧠 Intermedio</button>
+      <button class="demo-tab" onclick="switchPlan('premium',this)">👑 Premium</button>
+    </div>
+
+    <!-- BÁSICO -->
+    <div class="demo-plan-content active" id="plan-basico">
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-header-avatar">LV</div>
+          <div class="chat-header-info">
+            <div class="chat-header-name">Dr. Luis Veras Del Monte — Consultorio</div>
+            <div class="chat-header-status">Secretaria Virtual · En línea ahora</div>
+          </div>
+          <div class="chat-online"></div>
+        </div>
+        <div class="chat-body">
+          <div class="msg bot">👋 Bienvenido al consultorio del <strong>Dr. Luis Manuel Veras Del Monte</strong>, especialista en Cirugía Ortopédica y Traumatología. ¿En qué le puedo ayudar hoy?</div>
+          <div class="msg bot" style="margin-top:4px;">¿Qué desea consultar?</div>
+        </div>
+        <div class="chat-btn-row">
+          <button class="chat-btn" onclick="chatReply('basico','rodilla')">🦵 Cirugía de rodilla</button>
+          <button class="chat-btn" onclick="chatReply('basico','cadera')">🦴 Reemplazo de cadera</button>
+          <button class="chat-btn" onclick="chatReply('basico','cita')">📅 Agendar cita</button>
+          <button class="chat-btn" onclick="chatReply('basico','ubicacion')">📍 Ubicación</button>
+        </div>
+      </div>
+      <div class="notif-panel">
+        <h4>📲 Notificaciones al Dr. Veras</h4>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Carlos Méndez</span>
+            <span class="notif-time">Hace 2 min</span>
+          </div>
+          <div class="notif-detail">Consulta por dolor crónico en rodilla derecha — posible meniscectomía</div>
+          <span class="notif-tag">Tel: 809-555-0182</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Ana Reyes</span>
+            <span class="notif-time">Hace 18 min</span>
+          </div>
+          <div class="notif-detail">Pregunta por reemplazo total de cadera — necesita evaluación</div>
+          <span class="notif-tag">Tel: 829-555-0047</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Roberto Sánchez</span>
+            <span class="notif-time">Hace 1 h</span>
+          </div>
+          <div class="notif-detail">Cita de seguimiento post-operatorio — artroscopía de hombro</div>
+          <span class="notif-tag">Tel: 849-555-0213</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERMEDIO -->
+    <div class="demo-plan-content" id="plan-intermedio">
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-header-avatar">LV</div>
+          <div class="chat-header-info">
+            <div class="chat-header-name">Dr. Luis Veras Del Monte — IA Natural</div>
+            <div class="chat-header-status">Secretaria Virtual Inteligente · En línea</div>
+          </div>
+          <div class="chat-online"></div>
+        </div>
+        <div class="chat-body">
+          <div class="msg bot">Buenos días 😊 Soy la asistente virtual del <strong>Dr. Luis Veras Del Monte</strong>. El doctor es especialista en cirugía ortopédica, traumatología, artroscopía y reemplazos articulares. ¿Cómo le puedo ayudar?</div>
+          <div class="msg user">Me duele mucho la rodilla hace varios meses y ya no aguanto</div>
+          <div class="msg bot">Lamento escuchar eso. El dolor crónico de rodilla puede tener varias causas — desgaste del cartílago, lesión de menisco o ligamentos. El Dr. Veras es especialista en esto y realiza artroscopías e incluso reemplazos de rodilla cuando es necesario. ¿Desea que le agendemos una evaluación? El Dr. atiende en el <strong>Centro Médico Alcántara & González</strong>, Av. Ortega y Gasset esq. A. Fleming, Ens. La Fé, D.N.</div>
+        </div>
+        <div class="chat-btn-row">
+          <button class="chat-btn">📅 Sí, quiero cita</button>
+          <button class="chat-btn">💰 ¿Cuánto cuesta?</button>
+        </div>
+      </div>
+      <div class="notif-panel">
+        <h4>🧠 IA Conversacional activa</h4>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Juan Pablo Torres</span>
+            <span class="notif-time">22:14</span>
+          </div>
+          <div class="notif-detail">Preguntó sobre recuperación de artroscopía de hombro — muy interesado en cirugía</div>
+          <span class="notif-tag">Alta intención de compra</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">María González</span>
+            <span class="notif-time">21:52</span>
+          </div>
+          <div class="notif-detail">Consulta sobre reemplazo de cadera para su madre de 72 años</div>
+          <span class="notif-tag">Cita agendada ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="demo-plan-content" id="plan-premium">
+      <!-- CALL DEMO PHONE UI -->
+      <div style="background:#111827; border-radius:14px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.2);">
+        <!-- Phone header -->
+        <div style="background:#0a0f1a; padding:14px 16px; display:flex; align-items:center; gap:10px; border-bottom:1px solid rgba(255,255,255,.07);">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(29,158,117,.25);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#9eead2;">LV</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:600;color:#fff;">Dr. Luis Veras Del Monte · IA Activa</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.45);" id="call-status-label">Secretaria Virtual · Lista</div>
+          </div>
+          <div id="call-live-dot" style="width:8px;height:8px;border-radius:50%;background:#4ade80;display:none;animation:pulse 1.2s infinite;"></div>
+        </div>
+
+        <!-- Avatar + timer -->
+        <div style="padding:1.5rem 1rem 1rem; text-align:center;">
+          <div id="call-avatar-ring" style="width:72px;height:72px;border-radius:50%;background:rgba(29,158,117,.15);border:2px solid rgba(29,158,117,.3);display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;transition:all .3s;">
+            <span style="font-size:32px;">🩺</span>
+          </div>
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.25rem;" id="call-state-text">LLAMADA ENTRANTE</div>
+          <div style="font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;" id="call-timer">0:00</div>
+        </div>
+
+        <!-- Transcription -->
+        <div style="background:rgba(0,0,0,.3);margin:0 12px 12px;border-radius:10px;padding:12px;">
+          <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px;">Transcripción en vivo</div>
+          <div id="call-transcript" style="font-size:12px;line-height:1.8;color:rgba(255,255,255,.75);min-height:80px;">
+            <span style="color:rgba(255,255,255,.3);font-style:italic;">Esperando llamada...</span>
+          </div>
+        </div>
+
+        <!-- Notif pill -->
+        <div id="call-notif" style="display:none;background:rgba(29,158,117,.15);border:1px solid rgba(29,158,117,.3);margin:0 12px 12px;border-radius:10px;padding:10px 12px;">
+          <div style="font-size:10px;color:#9eead2;font-weight:600;margin-bottom:3px;">📲 Notificación enviada al Dr. Veras</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.7);" id="call-notif-text"></div>
+        </div>
+
+        <!-- Controls -->
+        <div style="display:flex;justify-content:center;gap:16px;padding:0 1rem 1.25rem;">
+          <button id="call-mute-btn" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer;" title="Mute">🎤</button>
+          <button id="call-start-btn" onclick="startCallDemo()" style="width:56px;height:56px;border-radius:50%;background:#22c55e;border:none;color:#fff;font-size:22px;cursor:pointer;transition:all .2s;" title="Iniciar llamada">▶</button>
+          <button id="call-end-btn" onclick="endCallDemo()" style="width:44px;height:44px;border-radius:50%;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.3);color:#f87171;font-size:16px;cursor:pointer;display:none;" title="Colgar">📵</button>
+          <button style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:rgba(255,255,255,.6);font-size:16px;cursor:pointer;" title="Volumen">🔊</button>
+        </div>
+      </div>
+
+      <!-- Right panel: logged calls -->
+      <div class="notif-panel">
+        <h4>📞 Llamadas atendidas esta noche</h4>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Fractura de tobillo</span>
+            <span class="notif-time">11:48 PM</span>
+          </div>
+          <div class="notif-detail">Paciente agendado para el miércoles. Cita de urgencia coordinada.</div>
+          <span class="notif-tag">Transcripción enviada al Dr.</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Dolor en rodilla</span>
+            <span class="notif-time">10:22 PM</span>
+          </div>
+          <div class="notif-detail">Informado sobre evaluación inicial y artroscopía. Cita agendada para el jueves.</div>
+          <span class="notif-tag">Cita agendada ✓</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-item-top">
+            <span class="notif-name">Seguimiento post-op</span>
+            <span class="notif-time">9:05 PM</span>
+          </div>
+          <div class="notif-detail">Paciente post-artroscopía con dudas sobre rehabilitación. Respondido y tranquilizado.</div>
+          <span class="notif-tag">Resuelto sin molestar al Dr.</span>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);text-align:center;">
+          <button onclick="startCallDemo()" style="background:rgba(29,158,117,.2);border:1px solid rgba(29,158,117,.4);color:#9eead2;border-radius:20px;padding:8px 20px;font-size:13px;cursor:pointer;font-weight:500;">▶ Ver demo en vivo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="section" id="roi">
+  <div class="section-inner">
+    <span class="section-tag">Retorno de inversión</span>
+    <h2>Lo que está <em>costando no tenerlo</em></h2>
+    <div class="roi-grid">
+      <div class="roi-card">
+        <div class="roi-big">~15</div>
+        <h4>Mensajes sin respuesta por noche</h4>
+        <p>Pacientes que escriben después de las 6 PM y no reciben respuesta hasta el día siguiente. <strong>La mayoría ya buscó otro ortopedista.</strong></p>
+      </div>
+      <div class="roi-card">
+        <div class="roi-big">~8–12</div>
+        <h4>Pacientes perdidos por mes</h4>
+        <p>Estimado conservador de consultas que se van a la competencia por falta de respuesta oportuna. <strong>Cada uno vale entre RD$8,000 y RD$200,000.</strong></p>
+      </div>
+      <div class="roi-card accent">
+        <div class="roi-big">100%</div>
+        <h4>Con la secretaria virtual activa</h4>
+        <p>De los mensajes respondidos al instante, a cualquier hora, cualquier día. <strong>Cero pacientes perdidos por falta de respuesta.</strong></p>
+      </div>
+    </div>
+
+    <div class="roi-calc">
+      <h4>Cálculo de retorno real</h4>
+      <div class="roi-row"><span class="key">Costo del sistema (instalación)</span><span class="val">$1,000 USD</span></div>
+      <div class="roi-row"><span class="key">Mantenimiento mensual</span><span class="val">$100 USD/mes</span></div>
+      <div class="roi-row"><span class="key">Valor promedio de una consulta + procedimiento</span><span class="val">RD$15,000–200,000</span></div>
+      <div class="roi-row"><span class="key">Pacientes extra/mes (estimado conservador)</span><span class="val">+3 a +6</span></div>
+      <div class="roi-row highlight"><span class="key">Retorno estimado primer mes</span><span class="val">+RD$180,000</span></div>
+      <p class="roi-note">* Basado en 3 pacientes adicionales a RD$60,000 promedio. El sistema se paga solo en el primer mes.</p>
+    </div>
+
+    <div style="margin-top:1.5rem; background: var(--gris-claro); border-radius: var(--radio); padding: 1.5rem; text-align:center; border: 1px solid var(--borde);">
+      <p style="font-size:1.1rem; font-weight:700; color: var(--verde-dark);">Una sola consulta recuperada paga <em style="color:var(--verde)">todo el sistema.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="section" id="plan">
+  <div class="section-inner">
+    <span class="section-tag">Planes y precios</span>
+    <h2>Tres niveles. <em>Un solo consultorio ganador.</em></h2>
+    <p>Elige el plan que se adapta a tu momento. Puedes crecer de plan cuando quieras.</p>
+
+    <div class="planes-grid">
+      <!-- BÁSICO -->
+      <div class="plan-card">
+        <div>
+          <div class="plan-icon">⚡</div>
+          <div class="plan-name">Plan Básico</div>
+        </div>
+        <div class="plan-price">$500 <span>USD · Sin mensualidades</span></div>
+        <p class="plan-desc">Pago único · Para siempre tuyo. Bot con menús y botones fijos para ortopedia.</p>
+        <ul class="plan-features">
+          <li class="yes"><span class="ico">✓</span> Bot WhatsApp activo 24/7</li>
+          <li class="yes"><span class="ico">✓</span> Menús con botones de opciones fijas</li>
+          <li class="yes"><span class="ico">✓</span> Info de procedimientos ortopédicos</li>
+          <li class="yes"><span class="ico">✓</span> Agenda consultas automáticamente</li>
+          <li class="yes"><span class="ico">✓</span> Notificaciones al Dr. Veras</li>
+          <li class="yes"><span class="ico">✓</span> Ubicación y horarios del consultorio</li>
+          <li class="yes"><span class="ico">✓</span> 30 días soporte incluido</li>
+          <li class="no"><span class="ico">✕</span> IA conversacional libre</li>
+          <li class="no"><span class="ico">✕</span> Llamadas con voz</li>
+        </ul>
+        <a href="#cta" class="plan-btn plan-btn-outline">⚡ Ver demo Básico</a>
+      </div>
+
+      <!-- INTERMEDIO -->
+      <div class="plan-card popular">
+        <div>
+          <span class="popular-badge">✦ Más popular</span>
+          <div class="plan-icon">🧠</div>
+          <div class="plan-name">Plan Intermedio</div>
+        </div>
+        <div class="plan-price">$700 <span>+ $50/mes mantenimiento</span></div>
+        <p class="plan-desc">Instalación única + OpenAI. IA conversacional que entiende cualquier pregunta libre.</p>
+        <ul class="plan-features">
+          <li class="yes"><span class="ico">✓</span> Todo lo del Plan Básico</li>
+          <li class="yes star"><span class="ico">★</span> <strong>IA conversacional natural</strong> — sin menús</li>
+          <li class="yes"><span class="ico">✓</span> Entiende preguntas libres en español</li>
+          <li class="yes"><span class="ico">✓</span> Vocabulario médico ortopédico</li>
+          <li class="yes"><span class="ico">✓</span> Recomienda procedimiento según síntomas</li>
+          <li class="yes"><span class="ico">✓</span> Actualizable desde el panel</li>
+          <li class="yes"><span class="ico">✓</span> 45 días soporte incluido</li>
+          <li class="no"><span class="ico">✕</span> Llamadas con voz</li>
+        </ul>
+        <a href="#cta" class="plan-btn plan-btn-solid">🧠 Ver demo Intermedio</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="plan-card">
+        <div>
+          <div class="plan-icon">👑</div>
+          <div class="plan-name">Plan Premium</div>
+        </div>
+        <div class="plan-price">$1,000 <span>+ $70/mes mantenimiento</span></div>
+        <p class="plan-desc">Instalación única + OpenAI + Voz. IA que contesta llamadas telefónicas 24/7.</p>
+        <ul class="plan-features">
+          <li class="yes"><span class="ico">✓</span> Todo lo del Plan Intermedio</li>
+          <li class="yes star"><span class="ico">★</span> <strong>IA que contesta llamadas</strong> 24/7</li>
+          <li class="yes"><span class="ico">✓</span> Voz natural — no suena a robot</li>
+          <li class="yes"><span class="ico">✓</span> Agenda citas por teléfono automáticamente</li>
+          <li class="yes"><span class="ico">✓</span> Transcripción de cada llamada al Dr.</li>
+          <li class="yes"><span class="ico">✓</span> Número telefónico dedicado</li>
+          <li class="yes"><span class="ico">✓</span> Panel unificado: chat + llamadas</li>
+          <li class="yes"><span class="ico">✓</span> 60 días soporte incluido</li>
+        </ul>
+        <a href="#cta" class="plan-btn plan-btn-outline">👑 Ver demo Premium</a>
+      </div>
+    </div>
+
+    <p class="planes-note">
+      Pago 50/50 — el segundo pago solo al aprobar el resultado &nbsp;·&nbsp;
+      Tu número WhatsApp permanece tuyo &nbsp;·&nbsp;
+      Entrega máx. 15 días
+    </p>
+  </div>
+</section>
+
+<!-- INCLUYE -->
+<section class="section" id="incluye">
+  <div class="section-inner">
+    <span class="section-tag">Entregables</span>
+    <h2>Todo lo que incluye <em>el paquete</em></h2>
+    <p>Configurado 100% para el consultorio del Dr. Luis Veras Del Monte. Nada genérico.</p>
+
+    <div class="incluye-grid">
+      <div class="incluye-card">
+        <div class="incluye-icon">🤖</div>
+        <h4>Secretaria IA con su voz y su estilo</h4>
+        <p>Programada con sus procedimientos, precios, horarios y tono. Los pacientes sienten que hablan con el equipo real del Dr. Veras.</p>
+      </div>
+      <div class="incluye-card">
+        <div class="incluye-icon">📅</div>
+        <h4>Agenda de consultas automática</h4>
+        <p>La IA agenda la evaluación, confirma con el paciente y le notifica al instante. Sin formularios, sin esperas.</p>
+      </div>
+      <div class="incluye-card">
+        <div class="incluye-icon">📋</div>
+        <h4>Base de conocimiento ortopédico</h4>
+        <p>Artroscopía, reemplazo de rodilla y cadera, traumatología, lesiones deportivas — descripción, recuperación y requisitos de cada procedimiento.</p>
+      </div>
+      <div class="incluye-card">
+        <div class="incluye-icon">📊</div>
+        <h4>Panel de control desde su celular</h4>
+        <p>Ve todas las conversaciones activas, estadísticas y actualiza información del consultorio desde cualquier lugar.</p>
+      </div>
+      <div class="incluye-card">
+        <div class="incluye-icon">📞</div>
+        <h4>IA que contesta llamadas 24/7</h4>
+        <p>Voz natural y profesional. Informa sobre procedimientos, responde dudas y agenda la consulta automáticamente por teléfono.</p>
+      </div>
+      <div class="incluye-card">
+        <div class="incluye-icon">🎓</div>
+        <h4>Capacitación + manual completo</h4>
+        <p>Sesión de entrenamiento para su equipo. Manual digital para actualizar información y operar el sistema de forma autónoma.</p>
+      </div>
+    </div>
+
+    <div class="garantia">
+      <div class="garantia-icon">🛡️</div>
+      <h3>Garantía de Satisfacción AIMTECH</h3>
+      <p>El segundo pago se realiza <strong>únicamente cuando el Dr. Luis Veras Del Monte apruebe el resultado final</strong>. Si algo no queda exactamente como se acordó, AIMTECH realiza <strong>todos los ajustes necesarios sin costo adicional</strong>. <strong>Cero riesgo.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="max-width:800px; margin:0 auto; text-align:center;">
+    <div style="font-size:11px; letter-spacing:.12em; text-transform:uppercase; opacity:.5; margin-bottom:1rem;">✦ Propuesta exclusiva para Dr. Luis Veras Del Monte ✦</div>
+    <h2>¿Listo para no perder <em>ni un solo paciente más?</em></h2>
+    <p>AIMTECH puede tener la secretaria virtual activa en el consultorio del Dr. Veras Del Monte en menos de 15 días. Una sola inversión.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/18498023848" class="cta-wa">💬 Confirmar por WhatsApp</a>
+      <a href="mailto:contacto@aimtech.do" class="cta-mail">✉️ Enviar correo</a>
+    </div>
+    <div class="cta-price">
+      <span>Instalación <strong>$1,000 USD</strong></span>
+      <span>Mantenimiento <strong>$100/mes</strong></span>
+      <span>Pago 50/50</span>
+      <span>Entrega máx. 15 días</span>
+      <span>Tu número WhatsApp permanece tuyo</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><strong>AIMTECH</strong> — Soluciones digitales inteligentes</div>
+  <div>Propuesta exclusiva para Dr. Luis Veras Del Monte · 2025</div>
+  <div><strong>(+1) 849 802 3848</strong> · contacto@aimtech.do</div>
+</footer>
+
+<script>
+/* ── TAB SWITCHER ── */
+function switchPlan(plan, btn) {
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.demo-plan-content').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('plan-' + plan).classList.add('active');
+}
+
+/* ── CHAT REPLIES ── */
+function chatReply(plan, topic) {
+  const body = document.querySelector('#plan-' + plan + ' .chat-body');
+  const replies = {
+    rodilla: '<div class="msg user">🦵 Cirugía de rodilla</div><div class="msg bot">El Dr. Veras es especialista en <strong>artroscopía de rodilla</strong> y <strong>reemplazo total de rodilla</strong> (prótesis). Trata lesiones de menisco, ligamentos y desgaste articular. ¿Desea información de precios o agendar una evaluación?</div>',
+    cadera: '<div class="msg user">🦴 Reemplazo de cadera</div><div class="msg bot">El Dr. Veras realiza <strong>reemplazos totales y parciales de cadera</strong>, incluyendo técnicas mínimamente invasivas. Es uno de los procedimientos más demandados de su consultorio. ¿Le agendamos una consulta de evaluación?</div>',
+    cita: '<div class="msg user">📅 Quiero una cita</div><div class="msg bot">¡Con gusto! El Dr. Veras atiende en el <strong>Centro Médico Alcántara & González</strong>, Av. Ortega y Gasset esq. A. Fleming, Ens. La Fé. Puede llamar al <strong>809-549-3855</strong> o escribir al <strong>809-223-6622</strong>. ¿Cuál es su nombre y cuándo prefiere?</div>',
+    ubicacion: '<div class="msg user">📍 Ubicación</div><div class="msg bot">El consultorio está ubicado en: <strong>Av. Ortega y Gasset Esq. A. Fleming, Ensanche La Fé, Distrito Nacional, R.D.</strong><br>📞 809-549-3855<br>💬 809-223-6622<br>📧 luima@codetel.net.do</div>',
+  };
+  if(replies[topic]) {
+    body.insertAdjacentHTML('beforeend', replies[topic]);
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+/* ── CALL DEMO ENGINE ── */
+let callTimer = null;
+let callSeconds = 0;
+let callRunning = false;
+let speechQueue = [];
+let speechIndex = 0;
+let transcriptSteps = [];
+let transcriptIndex = 0;
+let transcriptTimer = null;
+
+const CALL_SCRIPT = [
+  { speaker: 'ia',       text: 'Consultorio del doctor Veras Del Monte, ortopedia y traumatología, buenos días, le habla la asistente virtual. ¿En qué le puedo ayudar?' },
+  { speaker: 'paciente', text: 'Buenos días. Me llamo Roberto Jiménez, me caí ayer y tengo mucho dolor en la rodilla, creo que me lastimé algo.' },
+  { speaker: 'ia',       text: 'Lo lamento mucho don Roberto. Para una lesión de rodilla el doctor Veras es el especialista indicado. ¿Ya tiene radiografías o resonancia tomadas?' },
+  { speaker: 'paciente', text: 'Fui a urgencias anoche, me tomaron placas, dijeron que no hay fractura pero que debo ver a un ortopedista.' },
+  { speaker: 'ia',       text: 'Perfecto, con esas placas el doctor puede evaluarlo de inmediato. Tenemos disponibilidad para mañana miércoles a las diez de la mañana en el Centro Médico Alcántara y González, en la avenida Ortega y Gasset. ¿Le conviene ese horario?' },
+  { speaker: 'paciente', text: 'Sí, el miércoles a las diez está bien.' },
+  { speaker: 'ia',       text: 'Excelente. Quedo agendando la cita para Roberto Jiménez el miércoles a las diez. Le envío un mensaje de confirmación ahora mismo. ¿Tiene alguna pregunta más?' },
+  { speaker: 'paciente', text: 'No, muchas gracias.' },
+  { speaker: 'ia',       text: 'Con mucho gusto don Roberto. Recuerde traer las placas. El doctor Veras le atenderá puntualmente. Que se mejore pronto. ¡Hasta luego!' },
+];
+
+const SPEAKER_COLOR = { ia: '#9eead2', paciente: '#93c5fd' };
+const SPEAKER_LABEL = { ia: 'Secretaria IA', paciente: 'Paciente' };
+
+function speak(text, onEnd) {
+  if (!window.speechSynthesis) { onEnd && onEnd(); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'es-DO';
+  utter.rate = 1.05;
+  utter.pitch = 1.1;
+  // Try to pick a good Spanish voice
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang.startsWith('es')) || null;
+  if (esVoice) utter.voice = esVoice;
+  utter.onend = () => { onEnd && onEnd(); };
+  utter.onerror = () => { onEnd && onEnd(); };
+  window.speechSynthesis.speak(utter);
+}
+
+function appendTranscriptLine(step) {
+  const box = document.getElementById('call-transcript');
+  if (!box) return;
+  // Clear placeholder
+  if (box.querySelector('span[style*="italic"]')) box.innerHTML = '';
+  const line = document.createElement('div');
+  line.style.cssText = 'margin-bottom:6px;animation:fadeIn .4s ease;';
+  line.innerHTML = '<span style="color:' + SPEAKER_COLOR[step.speaker] + ';font-weight:600;">' + SPEAKER_LABEL[step.speaker] + ':</span> <span style="color:rgba(255,255,255,.8);">' + step.text + '</span>';
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+function runNextLine() {
+  if (transcriptIndex >= CALL_SCRIPT.length) {
+    finishCall();
+    return;
+  }
+  const step = CALL_SCRIPT[transcriptIndex];
+  transcriptIndex++;
+  appendTranscriptLine(step);
+
+  // Animate ring if IA is speaking
+  const ring = document.getElementById('call-avatar-ring');
+  if (ring) {
+    if (step.speaker === 'ia') {
+      ring.style.animation = 'ring 1s ease-out infinite';
+      ring.style.borderColor = 'rgba(29,158,117,.8)';
+    } else {
+      ring.style.animation = 'none';
+      ring.style.borderColor = 'rgba(29,158,117,.3)';
+    }
+  }
+
+  // Speak, then continue after delay proportional to text length
+  speak(step.text, () => {
+    const delay = step.speaker === 'paciente' ? 600 : 400;
+    transcriptTimer = setTimeout(runNextLine, delay);
+  });
+}
+
+function updateTimer() {
+  callSeconds++;
+  const m = Math.floor(callSeconds / 60);
+  const s = String(callSeconds % 60).padStart(2, '0');
+  const el = document.getElementById('call-timer');
+  if (el) el.textContent = m + ':' + s;
+}
+
+function startCallDemo() {
+  if (callRunning) return;
+
+  // Switch to premium tab first
+  const premiumTab = document.querySelector('.demo-tab:nth-child(3)');
+  if (premiumTab) switchPlan('premium', premiumTab);
+
+  callRunning = true;
+  callSeconds = 0;
+  transcriptIndex = 0;
+
+  // Reset UI
+  const transcript = document.getElementById('call-transcript');
+  if (transcript) transcript.innerHTML = '<span style="color:rgba(255,255,255,.3);font-style:italic;">Conectando...</span>';
+  const notif = document.getElementById('call-notif');
+  if (notif) notif.style.display = 'none';
+
+  // Update labels
+  const statusLabel = document.getElementById('call-status-label');
+  if (statusLabel) statusLabel.textContent = 'En llamada ahora';
+  const stateText = document.getElementById('call-state-text');
+  if (stateText) stateText.textContent = 'EN CURSO';
+
+  // Show live dot, swap button
+  const liveDot = document.getElementById('call-live-dot');
+  if (liveDot) liveDot.style.display = 'block';
+  const startBtn = document.getElementById('call-start-btn');
+  if (startBtn) startBtn.style.display = 'none';
+  const endBtn = document.getElementById('call-end-btn');
+  if (endBtn) endBtn.style.display = 'flex';
+
+  // Start clock
+  callTimer = setInterval(updateTimer, 1000);
+
+  // Short connect delay then start lines
+  setTimeout(() => {
+    const transcript2 = document.getElementById('call-transcript');
+    if (transcript2) transcript2.innerHTML = '';
+    runNextLine();
+  }, 1200);
+}
+
+function finishCall() {
+  // Stop timer
+  if (callTimer) { clearInterval(callTimer); callTimer = null; }
+  if (transcriptTimer) { clearTimeout(transcriptTimer); transcriptTimer = null; }
+  window.speechSynthesis && window.speechSynthesis.cancel();
+
+  const ring = document.getElementById('call-avatar-ring');
+  if (ring) { ring.style.animation = 'none'; ring.style.borderColor = 'rgba(29,158,117,.3)'; }
+
+  const stateText = document.getElementById('call-state-text');
+  if (stateText) stateText.textContent = 'LLAMADA FINALIZADA';
+  const statusLabel = document.getElementById('call-status-label');
+  if (statusLabel) statusLabel.textContent = 'Cita agendada automáticamente ✓';
+
+  // Show notification
+  const notif = document.getElementById('call-notif');
+  const notifText = document.getElementById('call-notif-text');
+  if (notif && notifText) {
+    notifText.textContent = 'Nueva cita — Roberto Jiménez · Evaluación de rodilla · Miércoles 10:00 AM · Tel: capturado';
+    notif.style.display = 'block';
+  }
+
+  // Reset buttons
+  const startBtn = document.getElementById('call-start-btn');
+  if (startBtn) { startBtn.style.display = 'flex'; startBtn.textContent = '↺'; startBtn.title = 'Repetir demo'; }
+  const endBtn = document.getElementById('call-end-btn');
+  if (endBtn) endBtn.style.display = 'none';
+  const liveDot = document.getElementById('call-live-dot');
+  if (liveDot) liveDot.style.display = 'none';
+
+  callRunning = false;
+}
+
+function endCallDemo() {
+  finishCall();
+  const stateText = document.getElementById('call-state-text');
+  if (stateText) stateText.textContent = 'LLAMADA TERMINADA';
+}
+
+// Load voices early (Chrome needs this)
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
